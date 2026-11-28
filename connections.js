@@ -19,6 +19,10 @@
   const keyPages = { garmin: "https://connect.garmin.com/app/settings/personalApiToken",
     intervals: "https://intervals.icu/settings" };
   const keyLabels = { garmin: "Garmin Personal API key", intervals: "Intervals.icu API key" };
+  const hostedReadMessages = {
+    opening: "Could not open the private dashboard. Check your connection and try again.",
+    cached: "Could not check for new data. Showing the last loaded report.",
+  };
   let current, provider, updating = false, signature;
 
   function node(tag, content) {
@@ -125,10 +129,15 @@
     try {
       const state = await api("/api/state");
       if (hosted && !hostedToken) return;
-      if (hosted && !current?.report) headerStatus.textContent = state.report ? "" : "Waiting for the first private sync.";
+      if (hosted) {
+        for (const feedback of [headerStatus, note]) {
+          if (Object.values(hostedReadMessages).includes(feedback.textContent)) feedback.textContent = "";
+        }
+        if (!current?.report) headerStatus.textContent = state.report ? "" : "Waiting for the first private sync.";
+      }
       if (JSON.stringify(state) !== JSON.stringify(current)) show(state);
     } catch {
-      if (hosted && hostedToken) headerStatus.textContent = "Could not open the private dashboard. Check your bookmark and try again.";
+      if (hosted && hostedToken) headerStatus.textContent = current?.report ? hostedReadMessages.cached : hostedReadMessages.opening;
       if (dialog.open) note.textContent = local ? "The local app is unavailable. Start it again and reopen this page." : headerStatus.textContent;
     }
   }
