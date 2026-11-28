@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node sync.mjs",
     "publish:live": "node publish-live.mjs",
-    "test": "node --test sync.test.mjs hosted.test.mjs"
+    "test": "node --test sync.test.mjs hosted.test.mjs cloud-sync.test.mjs"
   },
   "dependencies": {
     "@garmin/fitsdk": "21.222.0",

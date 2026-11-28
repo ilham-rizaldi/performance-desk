@@ -1,0 +1,9 @@
+{
+  "name": "performance-desk-sync",
+  "main": "cloud-sync.mjs",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  "alias": { "@garmin/fitsdk": "./cloud-fit-disabled.mjs" },
+  "triggers": { "crons": ["*/5 * * * *"] }
+}
